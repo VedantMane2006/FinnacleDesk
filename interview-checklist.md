@@ -42,4 +42,4 @@ For each question, write two or three sentences in your own words, with one real
 5. Module 1 : The model receives user's query and the context of our product as of now. It may also have access to our server's IP address.
 6.
 7. Module 1 : The response time lies between 670 msec to 1.30 sec to reply based on my testing.
-8.
+8. Module 1 : I built the call_gemini function to answer the user's query using the API key mentioned in the environment variables. I also made requirements.md and execution-plan.md and code-generation-plan.md to properly plan and write the code.

@@ -35,11 +35,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1.
+1. Module 1 : There is a frontend which takes input and passes on the message from the user to the Python backend. It utilizes gemini_client.py to make an API call which contains the user's to the Gemini LLM to answer the user's query. It also uses exponential backoff while retrying and uses LangSmith to make logs.
 2.
 3.
-4.
-5.
+4. Module 1 : When the model's API fails to produce a response, it will retry thrice with exponential backoff (1s, 2s, 4s). If it still fails then handler.py gives a user friendly response of the error.
+5. Module 1 : The model receives user's query and the context of our product as of now. It may also have access to our server's IP address.
 6.
-7.
+7. Module 1 : The response time lies between 670 msec to 1.30 sec to reply based on my testing.
 8.

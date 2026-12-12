@@ -36,10 +36,11 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. Module 1 : There is a frontend which takes input and passes on the message from the user to the Python backend. It utilizes gemini_client.py to make an API call which contains the user's to the Gemini LLM to answer the user's query. It also uses exponential backoff while retrying and uses LangSmith to make logs.
-2.
+2. Module 2 : We can cross-verify the model's answer with the citation that it shows along with the answer.
 3.
 4. Module 1 : When the model's API fails to produce a response, it will retry thrice with exponential backoff (1s, 2s, 4s). If it still fails then handler.py gives a user friendly response of the error.
 5. Module 1 : The model receives user's query and the context of our product as of now. It may also have access to our server's IP address.
-6.
+6. Module 2 : It relies on Vector database.
 7. Module 1 : The response time lies between 670 msec to 1.30 sec to reply based on my testing.
 8. Module 1 : I built the call_gemini function to answer the user's query using the API key mentioned in the environment variables. I also made requirements.md and execution-plan.md and code-generation-plan.md to properly plan and write the code.
+   Module 2 : I built the code to split the rules into 1 passage per rule, generate embeddings for all passage and then storing it in ChromaDB and then return the Top K passages closest to the question, which is then passed on to the Gemini API so that it can have a context of the handbook.

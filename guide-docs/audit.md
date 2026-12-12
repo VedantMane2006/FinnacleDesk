@@ -136,3 +136,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Please make sure guide-docs/guide-state.md and audit.md are up to date. Then run git add -A and check the staged files for keys with this one command, which prints file names only: git grep --cached -lE "AIza[0-9A-Za-z_-]{30}|lsv2_[a-z]{2}_". Never open or search .env. If the command lists no files, show me the staged files, then commit with the message "Module 1: the Gemini call"."
 **Done:** Implemented call_gemini() with helper function, retry logic, token validation, duration tracking. All tests passed: 6/6 unit tests, CLI test with real tokens (44 input, 38 output, 82 total), 7/7 integration checks
 **Decision:** Preparing for commit - updating state files and checking for keys
+
+## Finish (Deploy), 2026-12-12T13:33:27Z
+**Student said:** "Please commit with the message "Module 1: the Gemini call"."
+**Done:** Key check passed (no keys found in staged files). Committed documentation updates with message "Module 1: the Gemini call". Working tree clean.
+**Decision:** Module 1 complete

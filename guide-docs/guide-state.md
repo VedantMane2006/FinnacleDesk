@@ -1,11 +1,12 @@
 # Guide State - Module 3a
 
-**Current stage:** Code and Test Run
+**Current stage:** Finish
 
 **Stages completed:**
 - Start
 - Requirements
 - Execution Plan
 - Code Generation Plan
+- Code and Test Run
 
-**Next stage:** Finish
+**Next stage:** Module 3a complete

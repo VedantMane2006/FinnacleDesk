@@ -97,3 +97,8 @@ Follow the classroom G.U.I.D.E. workflow in `.kiro/steering/`. Before you write 
 **Student said:** "Proceed."
 **Done:** Added get_my_expense_claims tool to server.py with empty input model, asker check from ctx.request_context.meta, CSV reading, filtering by employee_id, sorting by expense_date descending, and JSON return. All tests pass: pytest 7/7, tools_check shows correct claims for E017 and E012, check.py 7/8 (one failure is Gemini quota, unrelated to this work)
 **Decision:** Code and tests complete, awaiting approval for Finish stage
+
+## Finish, 2026-12-13T11:54:50Z
+**Student said:** "Finish"
+**Done:** Updated audit.md and guide-state.md, preparing for commit
+**Decision:** Module 3a complete, ready for student to stage files and commit

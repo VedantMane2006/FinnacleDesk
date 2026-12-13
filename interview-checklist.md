@@ -36,11 +36,16 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
 1. Module 1 : There is a frontend which takes input and passes on the message from the user to the Python backend. It utilizes gemini_client.py to make an API call which contains the user's to the Gemini LLM to answer the user's query. It also uses exponential backoff while retrying and uses LangSmith to make logs.
+Module 3a and 3b : We implemented a small MCP server in our codebase. When a question asked by the user we give our questions & all available functions to Gemini and it gives the closest function for the question. Then we run the function in the backend and then return the answer to Gemini which in turn frames the answer properly.
 2. Module 2 : We can cross-verify the model's answer with the citation that it shows along with the answer.
-3.
-4. Module 1 : When the model's API fails to produce a response, it will retry thrice with exponential backoff (1s, 2s, 4s). If it still fails then handler.py gives a user friendly response of the error.
-5. Module 1 : The model receives user's query and the context of our product as of now. It may also have access to our server's IP address.
+3. Module 1 : When the model's API fails to produce a response, it will retry thrice with exponential backoff (1s, 2s, 4s). If it still fails then handler.py gives a user friendly response of the error.
+Module 3a and 3b  :: UIt is not allowed to access other employee's data. It should also stop after 4 AI calls per message. It should also never modify states in edges.
+3. 5. Module 1 : The model receives user's query and the context of our product as of now. It may also have access to our server's IP address.
 6. Module 2 : It relies on Vector database.
-7. Module 1 : The response time lies between 670 msec to 1.30 sec to reply based on my testing.
+Module 3a : System instructions which is a pre-defined prompt, all the tools available, user's original message, and tool results (from the MCP server) goes to model, and it is essential to send these for the working of the project.
+7. Module 1 : The response time lies betwee
+Module 3b : Tools are stored in a dictionary. The guard algorithm utilizes Regex pattern matching to convert case insensitive employee IDs to their proper format. We also use StateGraph loop.n 670 msec to 1.30 sec to reply based on my testing.
 8. Module 1 : I built the call_gemini function to answer the user's query using the API key mentioned in the environment variables. I also made requirements.md and execution-plan.md and code-generation-plan.md to properly plan and write the code.
    Module 2 : I built the code to split the rules into 1 passage per rule, generate embeddings for all passage and then storing it in ChromaDB and then return the Top K passages closest to the question, which is then passed on to the Gemini API so that it can have a context of the handbook.
+
+Module 3a and 3b : We built guard.refusal_for(text, asker_id) which uses Regex to refuse any other employee ID from the asker and agent.answer(session, text, asker_id) a LangGraph StateGraph that loops between Gemini and MCP tools. We also strictly followed the G.U.I.D.E. workflow.

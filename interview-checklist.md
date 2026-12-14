@@ -35,20 +35,32 @@ Some answers come from what **you** built, and some from the full FinnacleDesk y
 
 For each question, write two or three sentences in your own words, with one real number or file name from your build.
 
-1. Module 1 : There is a frontend which takes input and passes on the message from the user to the Python backend. It utilizes gemini_client.py to make an API call which contains the user's to the Gemini LLM to answer the user's query. It also uses exponential backoff while retrying and uses LangSmith to make logs.
-Module 3a and 3b : We implemented a small MCP server in our codebase. When a question asked by the user we give our questions & all available functions to Gemini and it gives the closest function for the question. Then we run the function in the backend and then return the answer to Gemini which in turn frames the answer properly.
-2. Module 2 : We can cross-verify the model's answer with the citation that it shows along with the answer.
-3. Module 3a and 3b  : Agent is not allowed to access other employee's data. It should also stop after 4 AI calls per message. It should also never modify states in edges.
-Module 4 : Agent isn't allowed to change any given files or locked test file. This is enforced by classroom workflow rules.
-4. Module 1 : When the model's API fails to produce a response, it will retry thrice with exponential backoff (1s, 2s, 4s). If it still fails then handler.py gives a user friendly response of the error.
-3. Module 1 : The model receives user's query and the context of our product as of now. It may also have access to our server's IP address.
-6. Module 2 : It relies on Vector database.
-Module 3a : System instructions which is a pre-defined prompt, all the tools available, user's original message, and tool results (from the MCP server) goes to model, and it is essential to send these for the working of the project.
-Module 4 : decide_claim() uses a set of (vendor, date) rows or tuples for duplicate lookup. Also vendor normalization happens once per claim where the extra whitespaces are removed 
-7and lowercased.. Module 1 : The response time lies betwee
-Module 3b : Tools are stored in a dictionary. The guard algorithm utilizes Regex pattern matching to convert case insensitive employee IDs to their proper format. We also use StateGraph loop.n 670 msec to 1.30 sec to reply based on my testing.
-8. Module 1 : I built the call_gemini function to answer the user's query using the API key mentioned in the environment variables. I also made requirements.md and execution-plan.md and code-generation-plan.md to properly plan and write the co
-Module 4 : It takes around 104 ms to 2 s to get a proper response. Around 1500 tokens might be used in a single query (estimate).de.
-Module 2 : I built the code to split the rules into 1 passage per rule, generate embeddings for all passage and then storing it in ChromaDB and then return the Top K passages closest to the question, which is then passed on to the Gemini API so that it can have a context of the handbook.
-Module 3a and 3b : We built guard.refusal_for(text, asker_id) which uses Regex to refuse any other employee ID from the asker and agent.answer(session, text, asker_id) a LangGraph StateGraph that loops between Gemini and MCP tools. We also strictly followed the G.U.I.D.E. workflow.
-Module 4 : We built decide_claim() tool in claim_rules.py which applies three rules (FIN-008, FIN-003, FIN-001) to approve, refuse or escalate the claim to the manager. We strictly followed the G.U.I.D.E. workflow, where we found our functional requirements through questions, then made an execution plan, and generated code and ran all 11 test which were all passed.
+1. Module 1: There is a frontend which takes input and passes on the message from the user to the Python backend. It utilizes gemini_client.py to make an API call which contains the user's to the Gemini LLM to answer the user's query. It also uses exponential backoff while retrying and uses LangSmith to make logs.
+Module 3a and 3b: We implemented a small MCP server in our codebase. When a question asked by the user we give our questions & all available functions to Gemini and it gives the closest function for the question. Then we run the function in the backend and then return the answer to Gemini which in turn frames the answer properly.
+
+2. Module 2: We can cross-verify the model's answer with the citation that it shows along with the answer.
+
+3. Module 3a and 3b: Agent is not allowed to access other employee's data. It should also stop after 4 AI calls per message. It should also never modify states in edges.
+Module 4: Agent isn't allowed to change any given files or locked test file. This is enforced by classroom workflow rules.
+Module 5: Agent isn't allowed to change any given files or locked test file. This is enforced by classroom workflow rules. The agent cannot forge or tamper with approval links because each link carries an HMAC-SHA256 signature that is verified using timing-safe comparison (hmac.compare_digest). Only the first click on a decision is recorded through a guarded UPDATE with WHERE status = 'manager_review', preventing race conditions.
+
+4. Module 1: When the model's API fails to produce a response, it will retry thrice with exponential backoff (1s, 2s, 4s). If it still fails then handler.py gives a user friendly response of the error.
+
+5. Module 1: The model receives user's query and the context of our product as of now. It may also have access to our server's IP address.
+Module 3a: System instructions which is a pre-defined prompt, all the tools available, user's original message, and tool results (from the MCP server) goes to model, and it is essential to send these for the working of the project.
+
+6.Module 2: It relies on Vector database.
+Module 3b: Tools are stored in a dictionary. The guard algorithm utilizes Regex pattern matching to convert case insensitive employee IDs to their proper format. We also use StateGraph loop.
+Module 4: decide_claim() uses a set of (vendor, date) rows or tuples for duplicate lookup. Also vendor normalization happens once per claim where the extra whitespaces are removed and lowercased.
+Module 5: The system relies on HMAC-SHA256 for cryptographic signing (combining a secret key with message using SHA-256 for integrity and authenticity) and a guarded UPDATE with WHERE clause for atomic "first-click-wins" behavior without race conditions.
+
+7.Module 1: The response time lies between 670 msec to 1.30 sec to reply based on my testing.
+Module 2: Handbook search adds around 200-400ms for generating embeddings and vector similarity lookup. A typical query retrieves 3 top passages and uses approximately 1800-2200 tokens including the retrieved context.
+Module 3a and 3b: The agent typically makes 2-3 AI calls per message - first to decide which tool to use, then to call the tool, and finally to format the answer. This takes around 1.5 to 3 seconds total. A claims query with one tool call uses roughly 2000-2500 tokens across all calls.
+Module 4: It takes around 104 ms to 2 s to get a proper response. Around 1500 tokens might be used in a single query (estimate).
+
+8.Module 1: I built the call_gemini function to answer the user's query using the API key mentioned in the environment variables. I also made requirements.md and execution-plan.md and code-generation-plan.md to properly plan and write the code.
+Module 2: I built the code to split the rules into 1 passage per rule, generate embeddings for all passage and then storing it in ChromaDB and then return the Top K passages closest to the question, which is then passed on to the Gemini API so that it can have a context of the handbook.
+Module 3a and 3b: We built guard.refusal_for(text, asker_id) which uses Regex to refuse any other employee ID from the asker and agent.answer(session, text, asker_id) a LangGraph StateGraph that loops between Gemini and MCP tools. We also strictly followed the G.U.I.D.E. workflow.
+Module 4: We built decide_claim() tool in claim_rules.py which applies three rules (FIN-008, FIN-003, FIN-001) to approve, refuse or escalate the claim to the manager. We strictly followed the G.U.I.D.E. workflow, where we found our functional requirements through questions, then made an execution plan, and generated code and ran all 11 test which were all passed.
+Module 5: I built four functions in links.py: sign() for HMAC-SHA256 signatures, make_token() to create signed tokens, check_token() with regex validation and timing-safe comparison, and record_decision() with a guarded UPDATE for race-safe decision recording. We followed the G.U.I.D.E. workflow strictly, answered 6 verification questions, wrote requirements with 3 functional requirements and 3 guardrails, and all 9 module tests plus 59 total tests passed.
